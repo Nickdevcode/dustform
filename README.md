@@ -2,6 +2,8 @@
 
 > **Poeira que vira forma.** Você escreve alguma coisa e uma nuvem de partículas 3D se transforma nisso — dá pra girar, dar zoom e olhar de qualquer ângulo.
 
+🌐 **No ar:** **[dustform-mu.vercel.app](https://dustform-mu.vercel.app)** — sem instalar nada, só abrir e escrever.
+
 Tela preta, um campo de texto, e ~180 mil partículas que se reorganizam no que você pedir. Passe o mouse por cima e elas sentem.
 
 No canto, um HUD conta o que está acontecendo por baixo: quantas partículas, quantos quadros por segundo, quanta geometria virou poeira, quantos modelos a busca achou e quantos sobreviveram ao julgamento da IA. Tecla `h` esconde.
@@ -406,6 +408,29 @@ ANTHROPIC_API_KEY=sua_chave_aqui
 ```
 
 Sem ela o `/api/route` e o `/api/select` respondem **501**, os dois se desligam em silêncio e o app funciona exatamente como funcionava antes. Falta de IA não é modo de erro aqui, é modo normal.
+
+---
+
+## 🌍 Publicar
+
+Está hospedado na **Vercel**, ligado ao repositório: todo push na `main` vira deploy sozinho, sem comando nenhum.
+
+| | |
+|---|---|
+| **Site** | [dustform-mu.vercel.app](https://dustform-mu.vercel.app) |
+| **Repo** | [github.com/Nickdevcode/dustform](https://github.com/Nickdevcode/dustform) |
+| **Build** | `vite build` → `dist/`, detectado automaticamente |
+| **Funções** | os 8 arquivos de `api/` viram serverless, um por rota |
+
+O `vite.config.js` monta esses mesmos arquivos como middleware em desenvolvimento (ver o comentário lá em cima) — então o que roda no seu `localhost:5173` é literalmente o código que está no ar, não um mock que diverge.
+
+As cinco chaves do `.env` precisam existir também no painel, nos três ambientes:
+
+```bash
+vercel env add ANTHROPIC_API_KEY production   # e preview, e development
+```
+
+> ⚠️ **`.env` em CRLF envenena a chave, e o erro não parece com o que é.** Um `while read` sobre um `.env` salvo no Windows deixa `` no fim de cada valor, e ele viaja junto pro painel. Quatro das cinco APIs engoliram e responderam normal; o Smithsonian devolveu **403** — que lê como *"chave inválida"*, e a chave estava perfeita. A mesma chave, no mesmo instante, funcionava em `curl` da máquina local. Se um provedor sozinho recusar em produção e funcionar local, **suspeite do `` antes de suspeitar da chave**: `tr -d ''` no valor antes do `env add`.
 
 ---
 
