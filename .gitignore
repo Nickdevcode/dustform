@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.local
+
+# Rascunho de ferramenta e de sessão — nada aqui é fonte do projeto.
+.tmpmeta/
+.impeccable/
+.playwright-mcp/
+*.tmp.txt

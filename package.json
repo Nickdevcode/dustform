@@ -1,0 +1,23 @@
+{
+  "name": "dustform",
+  "version": "1.0.0",
+  "description": "Poeira que vira forma: escreva algo e uma nuvem de particulas 3D se transforma nisso",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:index": "node scripts/build-objaverse-index.mjs && node scripts/build-catalog-words.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.124.0",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "vite": "^8.2.2"
+  }
+}

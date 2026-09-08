@@ -1,0 +1,9 @@
+# Normaliza a quebra de linha no repositório: LF no que é versionado,
+# convertido para o padrão do sistema no checkout. Sem isto, um clone
+# no Windows e outro no Linux produzem diffs de arquivo inteiro.
+* text=auto eol=lf
+
+# Binário: nunca converter.
+*.png binary
+*.jpg binary
+*.glb binary
