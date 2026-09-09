@@ -2,7 +2,7 @@
 
 > **Poeira que vira forma.** Você escreve alguma coisa e uma nuvem de partículas 3D se transforma nisso — dá pra girar, dar zoom e olhar de qualquer ângulo.
 
-🌐 **No ar:** **[dustform-mu.vercel.app](https://dustform-mu.vercel.app)** — sem instalar nada, só abrir e escrever.
+🌐 **No ar:** **[dustform-mu.vercel.app](https://dustformnd.vercel.app)** — sem instalar nada, só abrir e escrever.
 
 Tela preta, um campo de texto, e ~180 mil partículas que se reorganizam no que você pedir. Passe o mouse por cima e elas sentem.
 
@@ -430,7 +430,10 @@ As cinco chaves do `.env` precisam existir também no painel, nos três ambiente
 vercel env add ANTHROPIC_API_KEY production   # e preview, e development
 ```
 
-> ⚠️ **`.env` em CRLF envenena a chave, e o erro não parece com o que é.** Um `while read` sobre um `.env` salvo no Windows deixa `` no fim de cada valor, e ele viaja junto pro painel. Quatro das cinco APIs engoliram e responderam normal; o Smithsonian devolveu **403** — que lê como *"chave inválida"*, e a chave estava perfeita. A mesma chave, no mesmo instante, funcionava em `curl` da máquina local. Se um provedor sozinho recusar em produção e funcionar local, **suspeite do `` antes de suspeitar da chave**: `tr -d ''` no valor antes do `env add`.
+> ⚠️ **`.env` em CRLF envenena a chave, e o erro não parece com o que é.** Um `while read` sobre um `.env` salvo no Windows deixa `
+` no fim de cada valor, e ele viaja junto pro painel. Quatro das cinco APIs engoliram e responderam normal; o Smithsonian devolveu **403** — que lê como *"chave inválida"*, e a chave estava perfeita. A mesma chave, no mesmo instante, funcionava em `curl` da máquina local. Se um provedor sozinho recusar em produção e funcionar local, **suspeite do `
+` antes de suspeitar da chave**: `tr -d '
+'` no valor antes do `env add`.
 
 ---
 
